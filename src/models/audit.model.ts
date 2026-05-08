@@ -332,6 +332,32 @@ const auditSchema = new mongoose.Schema(
       enum: ["pending", "in progress", "completed"],
       default: "pending",
     },
+    checkInTime: {
+      type: Date,
+    },
+    checkInLocation: {
+      lat: { type: Number },
+      lng: { type: Number },
+      address: { type: String },
+    },
+    checkOutTime: {
+      type: Date,
+    },
+    checkOutLocation: {
+      lat: { type: Number },
+      lng: { type: Number },
+      address: { type: String },
+    },
+    loginIP: {
+      type: String,
+    },
+    auditIPs: [
+      {
+        section: { type: String },
+        ip: { type: String },
+        timestamp: { type: Date, default: Date.now },
+      },
+    ],
     teaAudit: teaAuditSchema,
     coffeeAudit: teaAuditSchema,
     liveSnacks: liveSnacksSchema,

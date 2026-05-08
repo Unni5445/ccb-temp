@@ -114,4 +114,7 @@ router
   .route("/audit/:auditId")
   .delete(AuditController.deleteAudit);
 
+router.route("/audit/:auditId/check-in").post(protect,AuditController.checkIn);
+router.route("/audit/:auditId/check-out").post(protect,AuditController.checkOut);
+
 export default router;

@@ -14,6 +14,7 @@ import dashboardRoutes from './src/routes/dashboard.routes'
 import authRoutes from './src/routes/auth.routes'
 import attendanceRoutes from './src/routes/attendance.routes'
 import leaveRequestRoutes from './src/routes/leaveRequest.routes'
+import deviceRoutes from './src/routes/device.routes'
 import cookieParser from 'cookie-parser'
 
 dotenv.config()
@@ -49,7 +50,7 @@ app.get('/api/health', (req, res) => {
   res.json({ status: states[state as keyof typeof states], mongoState: state });
 })
 
-app.use('/api/v1',authRoutes,auditorRoutes,shopRoutes,routeRoutes,auditRoutes,settingRoutes,dashboardRoutes,authRoutes,attendanceRoutes,leaveRequestRoutes)
+app.use('/api/v1',authRoutes,auditorRoutes,shopRoutes,routeRoutes,auditRoutes,settingRoutes,dashboardRoutes,authRoutes,attendanceRoutes,leaveRequestRoutes,deviceRoutes)
 
 mongoose
   .connect(process.env.MONGO_DB!, {

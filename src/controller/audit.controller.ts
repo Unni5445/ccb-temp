@@ -981,6 +981,60 @@ class AuditController {
     await Audit.findByIdAndDelete(auditId)
     res.status(200).json(new ApiResponse(200,{},"Audit deleted successfully"))
   })
+
+  static checkIn = asyncHandler(async(req:Request,res:Response,next:NextFunction)=>{
+    const {auditId} = req.params
+    const {latitude, longitude, address} = req.body
+    const clientIP = req.ip || req.headers['x-forwarded-for'] as string || req.connection.remoteAddress
+
+    const audit = await Audit.findById(auditId)
+    if(!audit){
+      return next(new ErrorResponse('Audit not found',404))
+    }
+
+    audit.checkInTime = new Date()
+    audit.checkInLocation = {
+      lat: latitude,
+      lng: longitude,
+      address: address || ''
+    }
+    audit.auditIPs.push({
+      section: 'checkIn',
+      ip: clientIP,
+      timestamp: new Date()
+    })
+    audit.status = 'in progress'
+    audit.inTime = new Date()
+
+    await audit.save()
+    res.status(200).json(new ApiResponse(200,{},'Check-in successful'))
+  })
+
+  static checkOut = asyncHandler(async(req:Request,res:Response,next:NextFunction)=>{
+    const {auditId} = req.params
+    const {latitude, longitude, address} = req.body
+    const clientIP = req.ip || req.headers['x-forwarded-for'] as string || req.connection.remoteAddress
+
+    const audit = await Audit.findById(auditId)
+    if(!audit){
+      return next(new ErrorResponse('Audit not found',404))
+    }
+
+    audit.checkOutTime = new Date()
+    audit.checkOutLocation = {
+      lat: latitude,
+      lng: longitude,
+      address: address || ''
+    }
+    audit.auditIPs.push({
+      section: 'checkOut',
+      ip: clientIP,
+      timestamp: new Date()
+    })
+
+    await audit.save()
+    res.status(200).json(new ApiResponse(200,{},'Check-out successful'))
+  })
 }
 
 export default AuditController;
